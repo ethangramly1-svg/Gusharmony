@@ -325,9 +325,12 @@
   function setupMatchmaker() {
     var form = $("#mm-form");
     if (!form) return;
-    var input = $("#mm-name"), stage = $("#mm-stage"), busy = false, last = -1;
+    var input = $("#mm-name"), stage = $("#mm-stage"), busy = false, last = "";
     var pool = (D.lots || []).slice();
     var ethanTries = 0;
+    $$("input[name=sex]", form).forEach(function (r) {
+      r.addEventListener("change", function () { $("#mm-sex", form).classList.remove("shake"); });
+    });
     function norm(v) { return String(v).toLowerCase().replace(/[^a-z]/g, ""); }
     function findLot(n) { for (var k = 0; k < pool.length; k++) { if (pool[k].name === n) return pool[k]; } return null; }
     var ethanLines = [
@@ -353,6 +356,14 @@
         toast("🎤 Gus Gus needs a name to size you up!");
         return;
       }
+      var sexEl = $("input[name=sex]:checked", form);
+      var sexBox = $("#mm-sex", form);
+      if (!sexEl) {
+        sexBox.classList.remove("shake"); void sexBox.offsetWidth; sexBox.classList.add("shake");
+        toast("🤔 Gus Gus needs to know: are you a guy or a girl?");
+        return;
+      }
+      var mySex = sexEl.value;
       busy = true;
       var btn = $("button[type=submit]", form); btn.disabled = true; btn.style.opacity = ".7";
 
@@ -365,7 +376,10 @@
 
       setTimeout(function () {
         clearInterval(msgTimer);
-        var isEthan = norm(name) === "ethangramly";
+        var isEthan = norm(name) === "ethangramly" && mySex === "m";
+        var want = mySex === "m" ? "f" : "m";
+        var cands = pool.filter(function (p) { return p.sex === want && norm(p.name) !== norm(name); });
+        if (!cands.length) cands = pool;
         var yari = findLot("Yard Sale Yaritzel Mendoza");
         var m, score, line;
         if (isEthan && yari) {
@@ -373,10 +387,10 @@
           line = ethanLines[ethanTries % ethanLines.length]; ethanTries++;
         } else {
           var idx, tries = 0;
-          do { idx = Math.floor(Math.random() * pool.length); tries++; }
-          while (pool.length > 1 && tries < 50 && (idx === last || norm(pool[idx].name) === norm(name)));
-          last = idx;
-          m = pool[idx];
+          do { idx = Math.floor(Math.random() * cands.length); tries++; }
+          while (cands.length > 1 && tries < 50 && cands[idx].name === last);
+          last = cands[idx].name;
+          m = cands[idx];
           score = Math.round(rand(88, 100));
           line = pick(D.oneLiners || ["Gus Gus gives this match 5 gavels out of 5."]);
         }

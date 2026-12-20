@@ -35,70 +35,71 @@ window.GUS = {
      bidNote  : optional extra text shown after the bid
      ends     : seconds until the "gavel drops" countdown ends (resets when it hits zero)
      layout   : "feature" (full-width big card), "wide" (double-width card) or "" (normal)
-     gavels   : 1 to 5, Gus Gus's rating                                                    */
+     gavels   : 1 to 5, Gus Gus's rating
+     sex      : "m" or "f". The matchmaker pairs guys with girls and girls with guys                                                    */
   lots: [
     {
-      name: "Ethan Gramly", nick: "The Half-Million Heartthrob",
+      name: "Ethan Gramly", sex: "m", nick: "The Half-Million Heartthrob",
       bid: 500000, ends: 5025, layout: "feature", gavels: 5,
       photo: "images/ethan.jpg", pos: "50% 20%", initials: "EG",
       bio: "Gus Gus has met a lot of men. Gus Gus has never met a man who holds eye contact like this. Ethan irons his jeans, calls his mother back, and still has time for the gym. Half a million dollars? Gus Gus calls that a discount. Gus Gus calls it a steal. Gus Gus is calling it right now, actually, because the phone is ringing."
     },
     {
-      name: "Yard Sale Yaritzel Mendoza", nick: "Everything Must Go!",
+      name: "Yard Sale Yaritzel Mendoza", sex: "f", nick: "Everything Must Go!",
       bid: 250000, ends: 3722, gavels: 5,
       photo: "images/yaritzel.jpg", pos: "55% 22%", initials: "YM",
       bio: "Let's be clear: this is definitely NOT a yard sale price. Gus Gus folded up the card table, peeled off the little orange stickers, and opened the bidding at $250,000. Everything must go, except Yaritzel. Yaritzel is the one thing in this building that is not cheap."
     },
     {
-      name: "Marco Villanueva", nick: "Mr. Steady",
+      name: "Marco Villanueva", sex: "m", nick: "Mr. Steady",
       bid: 185000, ends: 7261, gavels: 5,
       photo: "images/people/marco.jpg", initials: "MV",
       bio: "Shows up early. Calls when he says he'll call. Gus Gus has never once seen this man panic, not even at a buffet with a long line. Marco is what Gus Gus calls dependable, and Gus Gus calls it with a gavel."
     },
     {
-      name: "Brianna Castillo", nick: "The Brunch Queen",
+      name: "Brianna Castillo", sex: "f", nick: "The Brunch Queen",
       bid: 142500, ends: 2750, gavels: 5,
       photo: "images/people/brianna.jpg", initials: "BC",
       bio: "Brianna knows every mimosa special in three counties. She is a lot like a good bid: worth waiting 45 minutes for. Gus Gus put his name down for the waitlist and he is still there."
     },
     {
-      name: "Tyler Brooks", nick: "Two Left Feet",
+      name: "Tyler Brooks", sex: "m", nick: "Two Left Feet",
       bid: 98000, ends: 6118, gavels: 4,
       photo: "images/people/tyler.jpg", initials: "TB",
       bio: "Cannot dance. Dances anyway. Gus Gus respects the confidence and the legendary wedding reception. Bring steel-toe shoes and a very good attitude."
     },
     {
-      name: "Sofia Ramirez", nick: "The Plant Mom",
+      name: "Sofia Ramirez", sex: "f", nick: "The Plant Mom",
       bid: 76250, ends: 1980, gavels: 5,
       photo: "images/people/sofia.jpg", initials: "SR",
       bio: "Her ferns thrive, her pothos have names, and she has never killed a succulent. Gus Gus figures a heart this good with houseplants will be gentle with you. Water weekly. Compliments daily."
     },
     {
-      name: "Derek Okafor", nick: "Grill Master",
+      name: "Derek Okafor", sex: "m", nick: "Grill Master",
       bid: 54000, ends: 4590, gavels: 5,
       photo: "images/people/derek.jpg", initials: "DO",
       bio: "Perfect grill marks. Strong opinions about charcoal. Gus Gus tasted the ribs and signed a character reference on the spot. Gus Gus would like the record to show he did not cry. It was the smoke."
     },
     {
-      name: "Jasmine Whitaker", nick: "Playlist Prodigy",
+      name: "Jasmine Whitaker", sex: "f", nick: "Playlist Prodigy",
       bid: 38900, ends: 862, gavels: 4,
       photo: "images/people/jasmine.jpg", initials: "JW",
       bio: "Her road trip playlists have made grown men emotional in traffic. Whoever wins this lot also wins the aux cord. Gus Gus has been informed there will be no skipping."
     },
     {
-      name: "Kevin Patel", nick: "The Coupon King",
+      name: "Kevin Patel", sex: "m", nick: "The Coupon King",
       bid: 21750, ends: 3333, gavels: 4,
       photo: "images/people/kevin.jpg", initials: "KP",
       bio: "Kevin will get you 40% off the ring, a free appetizer on every anniversary, and a better deal than Gus Gus thought was legally possible. Gus Gus is honestly a little jealous."
     },
     {
-      name: "Chloe Nguyen", nick: "Karaoke Legend",
+      name: "Chloe Nguyen", sex: "f", nick: "Karaoke Legend",
       bid: 12500, ends: 5400, gavels: 5,
       photo: "images/people/chloe.jpg", initials: "CN",
       bio: "Takes the mic, takes the room, takes the high note nobody else would dare. Gus Gus was in the front row. Gus Gus does not cry. Gus Gus was sweating from the eyes."
     },
     {
-      name: "Uncle Ray", nick: "Clearance Rack",
+      name: "Uncle Ray", sex: "m", nick: "Clearance Rack",
       bid: 3.5, bidNote: "+ half a gas station burrito", ends: 247, layout: "wide", gavels: 3,
       photo: "images/people/ray.jpg", initials: "UR",
       bio: "Gus Gus found Uncle Ray in the clearance aisle and knew immediately: priced to move. He laughs at every joke, he fixes the Wi-Fi, and he is, spiritually, the best deal in the building. Bid now, before the burrito gets cold."

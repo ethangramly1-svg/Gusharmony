@@ -317,6 +317,16 @@ html:not(.js) .meter i { width: var(--v); }
 }
 .mm-form input:focus { outline: 3px solid var(--gold-light); border-color: var(--gold-dark); }
 .mm-form input.shake { animation: shake .4s; border-color: var(--red); }
+.mm-sex { order: 2; flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; border: 0; margin: 0; padding: 0; }
+.mm-sex legend { float: left; margin-right: .4rem; font-weight: 600; color: var(--green-800); padding: 0; }
+.mm-form .mm-sex label.pill { flex: 0 0 auto; position: relative; cursor: pointer; font-weight: 600; }
+.mm-form .mm-sex input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; padding: 0; border: 0; }
+.mm-sex .pill span { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; padding: .5rem 1.2rem; border-radius: 999px; border: 2px solid var(--green-700); background: #fff; color: var(--green-800); transition: background .15s, color .15s, box-shadow .15s; }
+.mm-sex .pill input:checked + span { background: var(--gold-grad); color: #2a1d00; border-color: var(--gold-dark); box-shadow: 0 3px 0 var(--gold-deep); }
+.mm-sex .pill input:focus-visible + span { outline: 3px solid var(--gold-light); outline-offset: 2px; }
+.mm-sex.shake { animation: shake .4s; }
+.mm-form > .btn { order: 3; }
+.mm-sex.shake .pill span { border-color: var(--red); }
 @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
 .mm-stage { min-height: 150px; margin-top: 1.5rem; display: grid; place-items: center; text-align: center; }
 .mm-idle { color: var(--green-700); font-weight: 500; }
