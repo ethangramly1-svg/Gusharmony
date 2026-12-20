@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Auctions | GusHarmony.com</title>
+  <meta name="description" content="Tonight's hottest lots, in descending order of bids. A private, just-for-fun parody.">
+  <meta name="theme-color" content="#072a20">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23d4af37' stroke='%23a8841c' stroke-width='4'/%3E%3Ctext x='32' y='43' font-size='34' font-weight='900' text-anchor='middle' fill='%235b4208' font-family='Georgia,serif'%3E$%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="auctions">
+
+<div id="site-top"></div>
+
+<main>
+  <section class="page-hero dark" aria-labelledby="auc-title">
+    <div class="container">
+      <span class="gavel-big" aria-hidden="true">🔨</span>
+      <h1 id="auc-title">Tonight's Hottest <span class="gold-text">Lots.</span></h1>
+      <p class="lede">Highest bids first. Gus Gus sets the opening bid, you raise the paddle, and love goes to the loudest wallet. Lighthearted, flattering and never mean.</p>
+      <div class="stat-row">
+        <span class="stat">🔴 Lots live: <b id="stat-lots">11</b></span>
+        <span class="stat">💸 On the block: <b id="stat-total">$0</b></span>
+        <span class="stat">🔨 Gus Gus gavels: <b>always</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:clamp(2.5rem,6vw,4rem)" aria-label="Live lots">
+    <div class="container">
+      <div class="lots-grid" id="lots"></div>
+    </div>
+  </section>
+
+  <section class="section dark deep" aria-labelledby="lb-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Who's winning hearts (and wallets)</span>
+        <h2 class="h2" id="lb-title">🏆 Highest Bids Leaderboard</h2>
+        <p class="lede" style="margin:1rem auto 0;color:rgba(251,248,239,.85);opacity:1">Everyone, ranked. Gus Gus keeps the receipts.</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Highest bids leaderboard">
+        <table class="board">
+          <thead><tr><th scope="col">Rank</th><th scope="col">Lot</th><th scope="col">Nickname</th><th scope="col" class="num">Highest bid</th><th scope="col">Gus Gus rating</th></tr></thead>
+          <tbody id="leaderboard"></tbody>
+          <tfoot><tr><td colspan="3">Total currently on the block</td><td class="num" id="board-total">$0</td><td>🔨</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-label="Call to action">
+    <div class="container">
+      <h2>Don't have a date? Let Gus Gus pair you up with somebody.</h2>
+      <a class="btn btn-dark btn-lg" href="index.html#matchmaker">Let Gus Gus Pick 💚</a>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
