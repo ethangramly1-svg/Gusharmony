@@ -236,7 +236,7 @@
     box.innerHTML = lots.map(function (l, i) {
       var cls = "lot reveal" + (l.layout ? " " + l.layout : "");
       var feat = l.layout === "feature";
-      return '<article class="' + cls + '" data-lot="' + i + '">' +
+      return '<article class="' + cls + '" data-lot="' + i + '"' + (l.pos ? ' data-pos="' + l.pos + '"' : "") + ">" +
         photo(l.photo, l.initials, l.name + ", " + l.nick, "", false,
           '<span class="rank" aria-label="Rank ' + (i + 1) + '">#' + (i + 1) + "</span>" +
           '<span class="live"><i></i>LIVE</span>' +

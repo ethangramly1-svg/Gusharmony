@@ -40,7 +40,7 @@ window.GUS = {
     {
       name: "Ethan Gramly", nick: "The Half-Million Heartthrob",
       bid: 500000, ends: 5025, layout: "feature", gavels: 5,
-      photo: "avatar", initials: "EG",
+      photo: "images/ethan.jpg", pos: "50% 20%", initials: "EG",
       bio: "Gus Gus has met a lot of men. Gus Gus has never met a man who holds eye contact like this. Ethan irons his jeans, calls his mother back, and still has time for the gym. Half a million dollars? Gus Gus calls that a discount. Gus Gus calls it a steal. Gus Gus is calling it right now, actually, because the phone is ringing."
     },
     {
