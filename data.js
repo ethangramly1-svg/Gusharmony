@@ -116,7 +116,7 @@ window.GUS = {
     {
       name: "Daniela Heredia", nick: "The Family Treasure",
       buyer: "Noah Heredia", price: 500000, layout: "wide",
-      photo: "avatar", initials: "DH",
+      photo: "images/daniela.jpg", pos: "45% 25%", initials: "DH",
       bio: "Keeping it in the family, Heredia style. Noah bid before Gus Gus even lifted the gavel. Gus Gus calls that nepotism and Gus Gus fully approves."
     },
     {

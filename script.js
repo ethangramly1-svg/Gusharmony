@@ -292,7 +292,7 @@
     var items = D.sold || [];
     box.innerHTML = items.map(function (l, i) {
       var feat = l.layout === "feature";
-      return '<article class="lot reveal' + (l.layout ? " " + l.layout : "") + '">' +
+      return '<article class="lot reveal' + (l.layout ? " " + l.layout : "") + '"' + (l.pos ? ' data-pos="' + l.pos + '"' : "") + ">" +
         photo(l.photo, l.initials, l.name + ", " + l.nick, "", false,
           '<span class="rank">#' + (i + 1) + "</span>" +
           '<span class="stamp" aria-hidden="true">SOLD</span>' +

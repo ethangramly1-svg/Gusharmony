@@ -12,9 +12,9 @@ Gus & Leah photos (already added):
   heredia-family.jpg  The whole family (gallery)
 To swap one, replace the file with the same name. Missing files show a monogram tile.
 
-ethan.jpg is Ethan (Live Auctions #1), yaritzel.jpg is Yari (#2).
-Daniela intentionally has NO photo: she shows the gray
-default profile picture (photo: "avatar" in data.js).
+ethan.jpg is Ethan (Live Auctions #1), yaritzel.jpg is Yari (#2),
+daniela.jpg is Daniela (Sold Out #2).
+Any lot with photo: "avatar" in data.js shows the gray default profile picture.
 
 Portrait photos (images/people) and couple photos (images/stock) are free stock
 photos from Unsplash. Uncle Ray (people/ray.jpg) and Tomás (people/tomas.jpg)
