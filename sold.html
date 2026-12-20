@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sold Out: The Hall of Fame | GusHarmony.com</title>
+  <meta name="description" content="Lots that were bid out and bought. A private, just-for-fun parody.">
+  <meta name="theme-color" content="#072a20">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23d4af37' stroke='%23a8841c' stroke-width='4'/%3E%3Ctext x='32' y='43' font-size='34' font-weight='900' text-anchor='middle' fill='%235b4208' font-family='Georgia,serif'%3E$%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="sold">
+
+<div id="site-top"></div>
+
+<main>
+  <section class="page-hero dark" aria-labelledby="sold-title">
+    <div class="container">
+      <span class="gavel-big" aria-hidden="true">🔨</span>
+      <h1 id="sold-title">Sold Out: <span class="gold-text">The Hall of Fame</span></h1>
+      <p class="lede">The lots that were bid out, banged down and bought. Going once… going twice… gone, and Gus Gus is just getting started.</p>
+      <div class="stat-row">
+        <span class="stat">✅ Lots sold: <b id="sold-count">9</b></span>
+        <span class="stat">💚 Total love moved: <b id="sold-total">$0</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:clamp(2.5rem,6vw,4rem)" aria-label="Sold lots">
+    <div class="container">
+      <div class="lots-grid" id="sold-lots"></div>
+    </div>
+  </section>
+
+  <section class="section dark deep" aria-labelledby="sum-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">The books are balanced</span>
+        <h2 class="h2" id="sum-title">Hall of Fame Summary</h2>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Hall of Fame sales summary">
+        <table class="board">
+          <thead><tr><th scope="col">Rank</th><th scope="col">Lot</th><th scope="col">Bought by</th><th scope="col" class="num">Hammer price</th></tr></thead>
+          <tbody id="sold-rows"></tbody>
+          <tfoot><tr><td colspan="3">Total love moved</td><td class="num" id="sold-total-big">$0</td></tr></tfoot>
+        </table>
+      </div>
+      <div class="total-banner">
+        <p style="font-family:var(--ff-script);font-size:1.5rem;color:var(--gold-light)">Total love moved:</p>
+        <p class="t gold-text" id="sold-total-hero">$0</p>
+        <p style="opacity:.8;margin-top:.4rem">All bids paid in laughs. Gus Gus did the math twice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-label="Call to action">
+    <div class="container">
+      <h2>Don't have a date? Let Gus Gus pair you up with somebody.</h2>
+      <a class="btn btn-dark btn-lg" href="index.html#matchmaker">Let Gus Gus Pick 💚</a>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
