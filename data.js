@@ -17,7 +17,7 @@ window.GUS = {
 
   /* ---------- Scrolling gold news ticker ---------- */
   ticker: [
-    "🔨 BREAKING: Ethan Gramly's bid hits $500,000. Gus Gus calls it \"a fair start.\"",
+    "💎 HOT FLASH DEAL: Ethan Gramly's bid explodes to $5,000,000. Gus Gus had to sit down.",
     "💸 Your bank called. Gus Gus told them it's for love.",
     "🪙 Uncle Ray holds steady at $3.50 plus half a gas station burrito. Burrito is appreciating.",
     "💚 Leah Heredia remains the #1 sale in GusHarmony history. $2,000,000. The gavel is still warm.",
@@ -36,13 +36,15 @@ window.GUS = {
      ends     : seconds until the "gavel drops" countdown ends (resets when it hits zero)
      layout   : "feature" (full-width big card), "wide" (double-width card) or "" (normal)
      gavels   : 1 to 5, Gus Gus's rating
+     badge    : optional label on a "feature" card (default "👑 Top Lot Tonight")
      sex      : "m" or "f". The matchmaker pairs guys with girls and girls with guys                                                    */
   lots: [
     {
-      name: "Ethan Gramly", sex: "m", nick: "The Half-Million Heartthrob",
-      bid: 500000, ends: 5025, layout: "feature", gavels: 5,
+      name: "Ethan Gramly", sex: "m", nick: "The Five-Million Heartthrob",
+      badge: "💎 Most Valuable Lot · 🔥 Hot Flash Deal",
+      bid: 5000000, ends: 5025, layout: "feature", gavels: 5,
       photo: "images/ethan.jpg", pos: "50% 20%", initials: "EG",
-      bio: "Gus Gus has met a lot of men. Gus Gus has never met a man who holds eye contact like this. Ethan irons his jeans, calls his mother back, and still has time for the gym. Half a million dollars? Gus Gus calls that a discount. Gus Gus calls it a steal. Gus Gus is calling it right now, actually, because the phone is ringing."
+      bio: "Gus Gus has met a lot of men. Gus Gus has never met a man who holds eye contact like this. Ethan irons his jeans, calls his mother back, and still has time for the gym. Five million dollars? Gus Gus calls that a hot flash deal. Gus Gus calls it the most valuable lot in GusHarmony history. Gus Gus is calling it right now, actually, because the phone is ringing."
     },
     {
       name: "Yard Sale Yaritzel Mendoza", sex: "f", nick: "Everything Must Go!",
