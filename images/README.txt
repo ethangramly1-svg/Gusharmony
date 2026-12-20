@@ -17,5 +17,5 @@ daniela.jpg is Daniela (Sold Out #2).
 Any lot with photo: "avatar" in data.js shows the gray default profile picture.
 
 Portrait photos (images/people) and couple photos (images/stock) are free stock
-photos from Unsplash. Gary from Accounting (people/gary.jpg)
+photos from Unsplash. Tyler Brooks (people/tyler.jpg)
 has no stock photo yet and shows a monogram tile.
