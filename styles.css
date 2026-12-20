@@ -326,6 +326,7 @@ html:not(.js) .meter i { width: var(--v); }
 .mm-sex .pill input:focus-visible + span { outline: 3px solid var(--gold-light); outline-offset: 2px; }
 .mm-sex.shake { animation: shake .4s; }
 .mm-form > .btn { order: 3; }
+.mm-form > .btn.locked { filter: grayscale(.85); opacity: .75; cursor: not-allowed; }
 .mm-sex.shake .pill span { border-color: var(--red); }
 @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
 .mm-stage { min-height: 150px; margin-top: 1.5rem; display: grid; place-items: center; text-align: center; }
