@@ -114,7 +114,7 @@ window.GUS = {
       bio: "Gus Gus raised one paddle. The room went silent. No other bids allowed. The whole auction lasted four seconds, the marriage has lasted a lot longer, and Gus Gus would absolutely do it again."
     },
     {
-      name: "Danielle Heredia", nick: "The Family Treasure",
+      name: "Daniela Heredia", nick: "The Family Treasure",
       buyer: "Noah Heredia", price: 500000, layout: "wide",
       photo: "avatar", initials: "DH",
       bio: "Keeping it in the family, Heredia style. Noah bid before Gus Gus even lifted the gavel. Gus Gus calls that nepotism and Gus Gus fully approves."
@@ -178,7 +178,7 @@ window.GUS = {
     { photo: "images/gus-leah-3.jpg",     initials: "G+L", big: true, pos: "50% 30%",
       caption: "SOLD. Still SOLD. Forever SOLD." },
     { photo: "images/heredia-family.jpg", initials: "HF",  big: true, pos: "50% 30%",
-      caption: "The whole Heredia crew. Gus Gus runs a family business: love." }
+      caption: "The whole Heredia crew: Gus Gus, Leah, Noah and Daniela. Gus Gus runs a family business: love." }
   ],
 
   /* ---------- Home page: Success Stories (stock photos of couples) ---------- */
