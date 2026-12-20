@@ -6,7 +6,9 @@
    - Your own photos go in the /images folder with these exact names:
        images/gus.jpg        (Gus alone, home page hero)
        images/gus-leah.jpg   (Gus with Leah)
-       images/ethan.jpg      images/yaritzel.jpg      images/danielle.jpg
+       images/leah.jpg       (Leah alone)
+       images/gus-leah-2.jpg, images/gus-leah-3.jpg  (more of them together)
+   - photo: "avatar" shows the gray default profile picture (no photo on purpose).
    - If a photo file is missing, the site shows a green-and-gold monogram tile.
    - Stock photos of the made-up people live in images/people and images/stock.
    ========================================================================== */
@@ -38,13 +40,13 @@ window.GUS = {
     {
       name: "Ethan Gramly", nick: "The Half-Million Heartthrob",
       bid: 500000, ends: 5025, layout: "feature", gavels: 5,
-      photo: "images/ethan.jpg", initials: "EG",
+      photo: "avatar", initials: "EG",
       bio: "Gus Gus has met a lot of men. Gus Gus has never met a man who holds eye contact like this. Ethan irons his jeans, calls his mother back, and still has time for the gym. Half a million dollars? Gus Gus calls that a discount. Gus Gus calls it a steal. Gus Gus is calling it right now, actually, because the phone is ringing."
     },
     {
       name: "Yard Sale Yaritzel Mendoza", nick: "Everything Must Go!",
       bid: 250000, ends: 3722, gavels: 5,
-      photo: "images/yaritzel.jpg", initials: "YM",
+      photo: "avatar", initials: "YM",
       bio: "Let's be clear: this is definitely NOT a yard sale price. Gus Gus folded up the card table, peeled off the little orange stickers, and opened the bidding at $250,000. Everything must go, except Yaritzel. Yaritzel is the one thing in this building that is not cheap."
     },
     {
@@ -114,7 +116,7 @@ window.GUS = {
     {
       name: "Danielle Heredia", nick: "The Family Treasure",
       buyer: "Noah Heredia", price: 500000, layout: "wide",
-      photo: "images/danielle.jpg", initials: "DH",
+      photo: "avatar", initials: "DH",
       bio: "Keeping it in the family, Heredia style. Noah bid before Gus Gus even lifted the gavel. Gus Gus calls that nepotism and Gus Gus fully approves."
     },
     {
@@ -159,6 +161,15 @@ window.GUS = {
       photo: "images/people/gary.jpg", initials: "GA",
       bio: "Gary's spreadsheets were perfect. His love life was not. Gus Gus stepped in, paid the dollar, and took Gary to lunch. Gary is now noticeably cooler. Gus Gus is humble about it."
     }
+  ],
+
+  /* ---------- Home page: Gus & Leah photo gallery ---------- */
+  gallery: [
+    { photo: "images/gus.jpg",        initials: "GH",  caption: "Gus Gus, the man, the myth, the gavel." },
+    { photo: "images/leah.jpg",       initials: "LH",  caption: "Leah, the $2,000,000 Crown Jewel." },
+    { photo: "images/gus-leah.jpg",   initials: "G+L", caption: "The record-breaking sale. Still SOLD." },
+    { photo: "images/gus-leah-2.jpg", initials: "G+L", caption: "Gus Gus says: best bid he ever made." },
+    { photo: "images/gus-leah-3.jpg", initials: "G+L", caption: "No returns. No refunds. No regrets." }
   ],
 
   /* ---------- Home page: Success Stories (stock photos of couples) ---------- */

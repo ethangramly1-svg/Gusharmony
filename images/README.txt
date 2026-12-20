@@ -2,19 +2,17 @@ GUSHARMONY PHOTOS
 =================
 Drop your own photos in this folder using EXACTLY these file names (JPG):
 
-  gus.jpg         Gus alone (home page hero arch)
-  gus-leah.jpg    Gus with Leah (home feature + Sold Out #1)
-  ethan.jpg       Ethan Gramly (Live Auctions #1)
-  yaritzel.jpg    Yard Sale Yaritzel Mendoza (Live Auctions #2)
-  danielle.jpg    Danielle Heredia (Sold Out #2)
+  gus.jpg          Gus alone (home hero + gallery)
+  leah.jpg         Leah alone (gallery)
+  gus-leah.jpg     Gus with Leah (home feature, gallery, Sold Out #1)
+  gus-leah-2.jpg   Gus with Leah (gallery)
+  gus-leah-3.jpg   Gus with Leah (gallery)
 
-Until a file exists, the site shows a green-and-gold monogram tile with the
-person's initials, so nothing ever looks broken.
+Until a file exists, that spot shows a green-and-gold monogram tile.
+
+Ethan, Yaritzel and Danielle intentionally have NO photo: they show the gray
+default profile picture (photo: "avatar" in data.js).
 
 Portrait photos (images/people) and couple photos (images/stock) are free stock
-photos from Unsplash (Unsplash License). Swap them for any you like.
-To change a photo for a made-up person, edit the "photo" path in data.js.
-
-Still missing (showing monogram tiles for now):
-  images/people/ray.jpg     Uncle Ray (Live Auctions, last lot)
-  images/people/tomas.jpg   Tomás Herrera (Sold Out)
+photos from Unsplash. Uncle Ray (people/ray.jpg) and Tomás (people/tomas.jpg)
+have no stock photo yet and show monogram tiles.

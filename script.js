@@ -38,6 +38,15 @@
       el.setAttribute("data-ready", "1");
       var src = el.getAttribute("data-photo");
       var initials = el.getAttribute("data-initials") || "GG";
+      if (src === "avatar") {
+        var a = document.createElement("div");
+        a.className = "avatar-default";
+        a.setAttribute("role", "img");
+        a.setAttribute("aria-label", (el.getAttribute("data-alt") || "Profile") + " (no photo)");
+        a.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="19"/><path d="M12 100c0-22 17-36 38-36s38 14 38 36z"/></svg>';
+        el.appendChild(a);
+        return;
+      }
       var img = new Image();
       img.alt = el.getAttribute("data-alt") || "";
       img.decoding = "async";
@@ -188,6 +197,15 @@
       return '<article class="dim reveal d' + (i % 3 + 1) + '"><div class="ic" aria-hidden="true">' + d.icon + "</div><h3>" + d.name + "</h3><p>" + d.joke +
         '</p><div class="meter" role="img" aria-label="' + d.name + ": " + d.score + ' out of 100"><i style="--v:' + d.score + '%"></i></div>' +
         '<div class="score"><span>Gus-patibility</span><span>' + (d.score === 100 ? "100%+" : d.score + "%") + "</span></div></article>";
+    }).join("");
+  }
+
+  function renderGallery() {
+    var box = $("#gallery");
+    if (!box) return;
+    box.innerHTML = (D.gallery || []).map(function (g, i) {
+      return '<figure class="g-item reveal d' + (i % 3 + 1) + '">' + photo(g.photo, g.initials, g.caption, "") +
+        "<figcaption>" + g.caption + "</figcaption></figure>";
     }).join("");
   }
 
@@ -390,6 +408,7 @@
   buildChrome();
   buildHeroDecor();
   renderDimensions();
+  renderGallery();
   renderStories();
   renderLots();
   renderLeaderboard();
