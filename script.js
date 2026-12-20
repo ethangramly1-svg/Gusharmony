@@ -327,6 +327,16 @@
     if (!form) return;
     var input = $("#mm-name"), stage = $("#mm-stage"), busy = false, last = -1;
     var pool = (D.lots || []).slice();
+    var ethanTries = 0;
+    function norm(v) { return String(v).toLowerCase().replace(/[^a-z]/g, ""); }
+    function findLot(n) { for (var k = 0; k < pool.length; k++) { if (pool[k].name === n) return pool[k]; } return null; }
+    var ethanLines = [
+      "Gus Gus didn't even need the 29½ dimensions for this one. 100% destiny.",
+      "Gus Gus checked again. Still Yari. Gus Gus is never wrong.",
+      "You can press that button all day. Gus Gus already decided: Yari.",
+      "The $500,000 Heartthrob + the NOT-a-yard-sale-price queen. Gus Gus calls it the deal of the century.",
+      "Gus Gus asked the gavel. The gavel said Yari. Case closed."
+    ];
 
     function idle() {
       stage.innerHTML = '<div class="mm-idle"><span class="big-emoji" aria-hidden="true">🔨</span>Type your name, hit the button, and let Gus Gus do what Gus Gus does best.</div>';
@@ -355,12 +365,21 @@
 
       setTimeout(function () {
         clearInterval(msgTimer);
-        var idx;
-        do { idx = Math.floor(Math.random() * pool.length); } while (pool.length > 1 && idx === last);
-        last = idx;
-        var m = pool[idx];
-        var score = Math.round(rand(88, 100));
-        var line = pick(D.oneLiners || ["Gus Gus gives this match 5 gavels out of 5."]);
+        var isEthan = norm(name) === "ethangramly";
+        var yari = findLot("Yard Sale Yaritzel Mendoza");
+        var m, score, line;
+        if (isEthan && yari) {
+          m = yari; score = 100;
+          line = ethanLines[ethanTries % ethanLines.length]; ethanTries++;
+        } else {
+          var idx, tries = 0;
+          do { idx = Math.floor(Math.random() * pool.length); tries++; }
+          while (pool.length > 1 && tries < 50 && (idx === last || norm(pool[idx].name) === norm(name)));
+          last = idx;
+          m = pool[idx];
+          score = Math.round(rand(88, 100));
+          line = pick(D.oneLiners || ["Gus Gus gives this match 5 gavels out of 5."]);
+        }
 
         stage.innerHTML =
           '<div class="match">' + photo(m.photo, m.initials, m.name, "") +
@@ -388,7 +407,9 @@
           })(start);
         }
         rain(["💵", "💵", "💵", "💚"], 40);
-        $("#mm-again", stage).addEventListener("click", function () { input.focus(); input.select(); });
+        $("#mm-again", stage).addEventListener("click", function () {
+          if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event("submit", { cancelable: true }));
+        });
         busy = false; btn.disabled = false; btn.style.opacity = "";
       }, 2400);
     });
