@@ -50,6 +50,8 @@
       var img = new Image();
       img.alt = el.getAttribute("data-alt") || "";
       img.decoding = "async";
+      var pos = el.getAttribute("data-pos") || (el.parentNode && el.parentNode.getAttribute && el.parentNode.getAttribute("data-pos"));
+      if (pos) img.style.objectPosition = pos;
       if (!el.getAttribute("data-eager")) img.loading = "lazy";
       img.onerror = function () {
         img.remove();
@@ -204,7 +206,7 @@
     var box = $("#gallery");
     if (!box) return;
     box.innerHTML = (D.gallery || []).map(function (g, i) {
-      return '<figure class="g-item reveal d' + (i % 3 + 1) + '">' + photo(g.photo, g.initials, g.caption, "") +
+      return '<figure class="g-item' + (g.big ? " big" : "") + ' reveal d' + (i % 3 + 1) + '"' + (g.pos ? ' data-pos="' + g.pos + '"' : "") + ">" + photo(g.photo, g.initials, g.caption, "") +
         "<figcaption>" + g.caption + "</figcaption></figure>";
     }).join("");
   }

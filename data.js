@@ -165,11 +165,20 @@ window.GUS = {
 
   /* ---------- Home page: Gus & Leah photo gallery ---------- */
   gallery: [
-    { photo: "images/gus.jpg",        initials: "GH",  caption: "Gus Gus, the man, the myth, the gavel." },
-    { photo: "images/leah.jpg",       initials: "LH",  caption: "Leah, the $2,000,000 Crown Jewel." },
-    { photo: "images/gus-leah.jpg",   initials: "G+L", caption: "The record-breaking sale. Still SOLD." },
-    { photo: "images/gus-leah-2.jpg", initials: "G+L", caption: "Gus Gus says: best bid he ever made." },
-    { photo: "images/gus-leah-3.jpg", initials: "G+L", caption: "No returns. No refunds. No regrets." }
+    { photo: "images/gus-leader.jpg",     initials: "GH",  big: true, pos: "70% 30%",
+      caption: "Be the kind of leader you would follow. Gus Gus is on the phone closing another love deal." },
+    { photo: "images/gus-leah-2.jpg",     initials: "G+L", big: true, pos: "50% 35%",
+      caption: "The $2,000,000 look. Gus Gus would bid it all again." },
+    { photo: "images/leah.jpg",           initials: "LH",  pos: "60% 25%",
+      caption: "Leah, the Crown Jewel. Priceless, but Gus Gus paid it anyway." },
+    { photo: "images/gus-2.jpg",          initials: "GH",  pos: "60% 25%",
+      caption: "Gus Gus sizing up the room. He already knows who's getting matched." },
+    { photo: "images/gus-leah-4.jpg",     initials: "G+L", pos: "50% 30%",
+      caption: "Arms crossed, deal closed. No returns, no refunds, no regrets." },
+    { photo: "images/gus-leah-3.jpg",     initials: "G+L", big: true, pos: "50% 30%",
+      caption: "SOLD. Still SOLD. Forever SOLD." },
+    { photo: "images/heredia-family.jpg", initials: "HF",  big: true, pos: "50% 30%",
+      caption: "The whole Heredia crew. Gus Gus runs a family business: love." }
   ],
 
   /* ---------- Home page: Success Stories (stock photos of couples) ---------- */

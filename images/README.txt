@@ -1,14 +1,16 @@
 GUSHARMONY PHOTOS
 =================
-Drop your own photos in this folder using EXACTLY these file names (JPG):
-
-  gus.jpg          Gus alone (home hero + gallery)
-  leah.jpg         Leah alone (gallery)
-  gus-leah.jpg     Gus with Leah (home feature, gallery, Sold Out #1)
-  gus-leah-2.jpg   Gus with Leah (gallery)
-  gus-leah-3.jpg   Gus with Leah (gallery)
-
-Until a file exists, that spot shows a green-and-gold monogram tile.
+Gus & Leah photos (already added):
+  gus.jpg             Gus alone, cropped (home hero)
+  gus-leader.jpg      Gus at his desk (gallery)
+  gus-2.jpg           Gus in profile (gallery)
+  leah.jpg            Leah with Gus, snow photo (gallery)
+  gus-leah.jpg        Gus & Leah (home feature + Sold Out #1)
+  gus-leah-2.jpg      Gus & Leah seated (gallery)
+  gus-leah-3.jpg      Gus & Leah, gray background (gallery)
+  gus-leah-4.jpg      Gus & Leah, desert (gallery)
+  heredia-family.jpg  The whole family (gallery)
+To swap one, replace the file with the same name. Missing files show a monogram tile.
 
 Ethan, Yaritzel and Danielle intentionally have NO photo: they show the gray
 default profile picture (photo: "avatar" in data.js).
