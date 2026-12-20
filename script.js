@@ -328,9 +328,18 @@
     var input = $("#mm-name"), stage = $("#mm-stage"), busy = false, last = "";
     var pool = (D.lots || []).slice();
     var ethanTries = 0;
+    var goBtn = $("button[type=submit]", form);
+    var goLabel = goBtn.innerHTML;
+    function lockState() {
+      var picked = !!$("input[name=sex]:checked", form);
+      goBtn.classList.toggle("locked", !picked);
+      goBtn.setAttribute("aria-disabled", picked ? "false" : "true");
+      goBtn.innerHTML = picked ? goLabel : "🔒 Pick Guy or Girl first";
+    }
     $$("input[name=sex]", form).forEach(function (r) {
-      r.addEventListener("change", function () { $("#mm-sex", form).classList.remove("shake"); });
+      r.addEventListener("change", function () { $("#mm-sex", form).classList.remove("shake"); lockState(); });
     });
+    lockState();
     function norm(v) { return String(v).toLowerCase().replace(/[^a-z]/g, ""); }
     function findLot(n) { for (var k = 0; k < pool.length; k++) { if (pool[k].name === n) return pool[k]; } return null; }
     var ethanLines = [
