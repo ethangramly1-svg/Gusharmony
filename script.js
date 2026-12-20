@@ -242,7 +242,7 @@
           '<span class="live"><i></i>LIVE</span>' +
           '<span class="ribbon">' + l.nick + "</span>") +
         '<div class="lot-body">' +
-          (feat ? '<span class="top-lot">👑 Top Lot Tonight</span>' : "") +
+          (feat ? '<span class="top-lot">' + (l.badge || "👑 Top Lot Tonight") + "</span>" : "") +
           "<h3>" + l.name + "</h3>" +
           '<p class="bio">' + l.bio + "</p>" +
           '<div class="bidline"><div class="bid-amt"><small>Current highest bid</small>' + money(l.bid) +
@@ -327,7 +327,15 @@
     if (!form) return;
     var input = $("#mm-name"), stage = $("#mm-stage"), busy = false, last = "";
     var pool = (D.lots || []).slice();
-    var ethanTries = 0;
+    var ethanTries = 0, yariTries = 0;
+    var yariNames = ["yari", "yarimendoza", "yaritzel", "yaritzelmendoza", "yardsaleyari", "yardsaleyaritzel", "yardsaleyaritzelmendoza"];
+    var yariLines = [
+      "Gus Gus didn't even blink. Yari + Ethan. 100% destiny, 0% yard sale.",
+      "Gus Gus checked again. Still Ethan. The $5,000,000 Heartthrob is all yours.",
+      "Press that button all you want. Gus Gus already decided: Ethan.",
+      "The most valuable lot in the building, matched with the NOT-a-yard-sale-price queen. Gus Gus is crying.",
+      "The gavel has spoken. Ethan. Case closed. Gus Gus is booking the venue."
+    ];
     var goBtn = $("button[type=submit]", form);
     var goLabel = goBtn.innerHTML;
     function lockState() {
@@ -346,7 +354,7 @@
       "Gus Gus didn't even need the 29½ dimensions for this one. 100% destiny.",
       "Gus Gus checked again. Still Yari. Gus Gus is never wrong.",
       "You can press that button all day. Gus Gus already decided: Yari.",
-      "The $500,000 Heartthrob + the NOT-a-yard-sale-price queen. Gus Gus calls it the deal of the century.",
+      "The $5,000,000 Heartthrob + the NOT-a-yard-sale-price queen. Gus Gus calls it the deal of the century.",
       "Gus Gus asked the gavel. The gavel said Yari. Case closed."
     ];
 
@@ -386,14 +394,19 @@
       setTimeout(function () {
         clearInterval(msgTimer);
         var isEthan = norm(name) === "ethangramly" && mySex === "m";
+        var isYari = yariNames.indexOf(norm(name)) !== -1 && mySex === "f";
         var want = mySex === "m" ? "f" : "m";
         var cands = pool.filter(function (p) { return p.sex === want && norm(p.name) !== norm(name); });
         if (!cands.length) cands = pool;
         var yari = findLot("Yard Sale Yaritzel Mendoza");
+        var ethan = findLot("Ethan Gramly");
         var m, score, line;
         if (isEthan && yari) {
           m = yari; score = 100;
           line = ethanLines[ethanTries % ethanLines.length]; ethanTries++;
+        } else if (isYari && ethan) {
+          m = ethan; score = 100;
+          line = yariLines[yariTries % yariLines.length]; yariTries++;
         } else {
           var idx, tries = 0;
           do { idx = Math.floor(Math.random() * cands.length); tries++; }
