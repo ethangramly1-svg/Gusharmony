@@ -12,8 +12,8 @@ Gus & Leah photos (already added):
   heredia-family.jpg  The whole family (gallery)
 To swap one, replace the file with the same name. Missing files show a monogram tile.
 
-ethan.jpg is Ethan (Live Auctions #1).
-Yaritzel and Daniela intentionally have NO photo: they show the gray
+ethan.jpg is Ethan (Live Auctions #1), yaritzel.jpg is Yari (#2).
+Daniela intentionally has NO photo: she shows the gray
 default profile picture (photo: "avatar" in data.js).
 
 Portrait photos (images/people) and couple photos (images/stock) are free stock

@@ -46,7 +46,7 @@ window.GUS = {
     {
       name: "Yard Sale Yaritzel Mendoza", nick: "Everything Must Go!",
       bid: 250000, ends: 3722, gavels: 5,
-      photo: "avatar", initials: "YM",
+      photo: "images/yaritzel.jpg", pos: "55% 22%", initials: "YM",
       bio: "Let's be clear: this is definitely NOT a yard sale price. Gus Gus folded up the card table, peeled off the little orange stickers, and opened the bidding at $250,000. Everything must go, except Yaritzel. Yaritzel is the one thing in this building that is not cheap."
     },
     {
