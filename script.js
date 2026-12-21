@@ -328,13 +328,13 @@
     var input = $("#mm-name"), stage = $("#mm-stage"), busy = false, last = "";
     var pool = (D.lots || []).slice();
     var ethanTries = 0, yariTries = 0;
-    var yariNames = ["yarimendoza", "yaritzelmendoza", "yardsaleyarimendoza", "yardsaleyaritzelmendoza"];
-    var reserved = ["ethangramly", "yardsaleyaritzelmendoza"];
+    var yariNames = ["yarimendoza", "yaritzelmendoza"];
+    var reserved = ["ethangramly", "yaritzelmendoza"];
     var yariLines = [
-      "Gus Gus didn't even blink. Yari + Ethan. 100% destiny, 0% yard sale.",
+      "Gus Gus didn't even blink. Yari + Ethan. 100% destiny.",
       "Gus Gus checked again. Still Ethan. The $5,000,000 Heartthrob is all yours.",
       "Press that button all you want. Gus Gus already decided: Ethan.",
-      "The most valuable lot in the building, matched with the NOT-a-yard-sale-price queen. Gus Gus is crying.",
+      "The most valuable lot in the building, matched with the one-of-a-kind treasure. Gus Gus is crying.",
       "The gavel has spoken. Ethan. Case closed. Gus Gus is booking the venue."
     ];
     var goBtn = $("button[type=submit]", form);
@@ -355,7 +355,7 @@
       "Gus Gus didn't even need the 29½ dimensions for this one. 100% destiny.",
       "Gus Gus checked again. Still Yari. Gus Gus is never wrong.",
       "You can press that button all day. Gus Gus already decided: Yari.",
-      "The $5,000,000 Heartthrob + the NOT-a-yard-sale-price queen. Gus Gus calls it the deal of the century.",
+      "The $5,000,000 Heartthrob + the one-of-a-kind treasure. Gus Gus calls it the deal of the century.",
       "Gus Gus asked the gavel. The gavel said Yari. Case closed."
     ];
 
@@ -400,7 +400,7 @@
         var want = mySex === "m" ? "f" : "m";
         var cands = pool.filter(function (p) { return p.sex === want && norm(p.name) !== norm(name) && reserved.indexOf(norm(p.name)) === -1; });
         if (!cands.length) cands = pool.filter(function (p) { return reserved.indexOf(norm(p.name)) === -1; });
-        var yari = findLot("Yard Sale Yaritzel Mendoza");
+        var yari = findLot("Yaritzel Mendoza");
         var ethan = findLot("Ethan Gramly");
         var m, score, line;
         if (isEthan && yari) {
