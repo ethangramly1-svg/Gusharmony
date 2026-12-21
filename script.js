@@ -328,7 +328,8 @@
     var input = $("#mm-name"), stage = $("#mm-stage"), busy = false, last = "";
     var pool = (D.lots || []).slice();
     var ethanTries = 0, yariTries = 0;
-    var yariNames = ["yari", "yarimendoza", "yaritzel", "yaritzelmendoza", "yardsaleyari", "yardsaleyaritzel", "yardsaleyaritzelmendoza"];
+    var yariNames = ["yarimendoza", "yaritzelmendoza", "yardsaleyarimendoza", "yardsaleyaritzelmendoza"];
+    var reserved = ["ethangramly", "yardsaleyaritzelmendoza"];
     var yariLines = [
       "Gus Gus didn't even blink. Yari + Ethan. 100% destiny, 0% yard sale.",
       "Gus Gus checked again. Still Ethan. The $5,000,000 Heartthrob is all yours.",
@@ -359,18 +360,19 @@
     ];
 
     function idle() {
-      stage.innerHTML = '<div class="mm-idle"><span class="big-emoji" aria-hidden="true">🔨</span>Type your name, hit the button, and let Gus Gus do what Gus Gus does best.</div>';
+      stage.innerHTML = '<div class="mm-idle"><span class="big-emoji" aria-hidden="true">🔨</span>Type your first and last name, hit the button, and let Gus Gus do what Gus Gus does best.</div>';
     }
     idle();
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (busy) return;
-      var name = input.value.trim();
-      if (!name) {
+      var name = input.value.trim().replace(/\s+/g, " ");
+      var words = name.split(" ").filter(function (w) { return /[A-Za-zÀ-ÿ]{2,}/.test(w); });
+      if (words.length < 2) {
         input.classList.remove("shake"); void input.offsetWidth; input.classList.add("shake");
         input.focus();
-        toast("🎤 Gus Gus needs a name to size you up!");
+        toast(name ? "✋ You have to put your first AND last name. Gus Gus doesn't do first-name-only." : "🎤 You have to put your first and last name so Gus Gus can size you up!");
         return;
       }
       var sexEl = $("input[name=sex]:checked", form);
@@ -396,8 +398,8 @@
         var isEthan = norm(name) === "ethangramly" && mySex === "m";
         var isYari = yariNames.indexOf(norm(name)) !== -1 && mySex === "f";
         var want = mySex === "m" ? "f" : "m";
-        var cands = pool.filter(function (p) { return p.sex === want && norm(p.name) !== norm(name); });
-        if (!cands.length) cands = pool;
+        var cands = pool.filter(function (p) { return p.sex === want && norm(p.name) !== norm(name) && reserved.indexOf(norm(p.name)) === -1; });
+        if (!cands.length) cands = pool.filter(function (p) { return reserved.indexOf(norm(p.name)) === -1; });
         var yari = findLot("Yard Sale Yaritzel Mendoza");
         var ethan = findLot("Ethan Gramly");
         var m, score, line;
