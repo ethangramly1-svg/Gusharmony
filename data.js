@@ -21,7 +21,7 @@ window.GUS = {
     "💸 Your bank called. Gus Gus told them it's for love.",
     "🪙 Uncle Ray holds steady at $3.50 plus half a gas station burrito. Burrito is appreciating.",
     "💚 Leah Heredia remains the #1 sale in GusHarmony history. $2,000,000. The gavel is still warm.",
-    "🔥 Yard Sale Yaritzel Mendoza: this is NOT a yard sale price, Gus Gus insists.",
+    "💖 Yaritzel Mendoza's bid hits $250,000. Gus Gus calls her a one-of-a-kind treasure.",
     "📈 Love market up 12% today. Gus Gus did that.",
     "🎤 Chloe \"Karaoke Legend\" Nguyen's bid climbs after a surprise encore.",
     "🥩 Derek \"Grill Master\" Okafor's bid jumps as mystery aroma drifts through the auction hall.",
@@ -47,10 +47,10 @@ window.GUS = {
       bio: "Gus Gus has met a lot of men. Gus Gus has never met a man who holds eye contact like this. Ethan irons his jeans, calls his mother back, and still has time for the gym. Five million dollars? Gus Gus calls that a hot flash deal. Gus Gus calls it the most valuable lot in GusHarmony history. Gus Gus is calling it right now, actually, because the phone is ringing."
     },
     {
-      name: "Yard Sale Yaritzel Mendoza", sex: "f", nick: "Everything Must Go!",
+      name: "Yaritzel Mendoza", sex: "f", nick: "The One-of-a-Kind Treasure",
       bid: 250000, ends: 3722, gavels: 5,
       photo: "images/yaritzel.jpg", pos: "55% 22%", initials: "YM",
-      bio: "Let's be clear: this is definitely NOT a yard sale price. Gus Gus folded up the card table, peeled off the little orange stickers, and opened the bidding at $250,000. Everything must go, except Yaritzel. Yaritzel is the one thing in this building that is not cheap."
+      bio: "Gus Gus took one look and knew: this is a rare find. Yaritzel lights up the room, laughs at the right jokes and has the best taste in the building. Gus Gus opened the bidding at $250,000 and the paddles have not stopped since. Some treasures you only find once."
     },
     {
       name: "Marco Villanueva", sex: "m", nick: "Mr. Steady",
