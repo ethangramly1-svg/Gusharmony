@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gus Live News | Prototype for entertainment only</title>
+  <meta name="description" content="Gus Live News: a made-up breaking news page created for entertainment. A prototype and experiment, not real news.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#061339">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231553E0'/%3E%3Ctext x='32' y='43' font-size='28' font-weight='900' text-anchor='middle' fill='white' font-family='Arial'%3EGL%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="news.css">
+</head>
+<body>
+
+  <!-- Entertainment disclaimer: always visible at the very top -->
+  <div class="disclaimer" role="note">
+    <strong>🎭 FOR ENTERTAINMENT ONLY.</strong>
+    Gus Live News is a made-up creation, a prototype and an experiment. Nothing here is real news.
+  </div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Gus Live News home">
+        <span class="brand-box" id="brand-short">GL</span>
+        <span class="brand-name" id="brand-name">GUS LIVE NEWS</span>
+      </a>
+      <nav class="mainnav" id="mainnav" aria-label="Sections"></nav>
+      <div class="top-actions">
+        <button class="btn-outline" id="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
+        <a class="btn-live" href="#live"><span class="dot" aria-hidden="true"></span> WATCH LIVE</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="latest" role="region" aria-label="Latest headlines">
+    <span class="latest-label">LATEST</span>
+    <div class="latest-track-wrap"><div class="latest-track" id="latest-track"></div></div>
+  </div>
+
+  <main>
+    <!-- ===================== BREAKING HERO ===================== -->
+    <section class="hero" id="top" aria-labelledby="lead-headline">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <span class="breaking-tag" id="breaking-tag"><span class="dot" aria-hidden="true"></span> BREAKING</span>
+          <h1 id="lead-headline" class="lead-headline"></h1>
+          <p class="lead-summary" id="lead-summary"></p>
+          <div class="hero-ctas">
+            <a class="btn-light" href="#updates">Follow live updates</a>
+            <a class="btn-ghost" href="#live">Watch the stream</a>
+          </div>
+          <p class="byline" id="lead-byline"></p>
+        </div>
+        <div class="globe" aria-hidden="true">
+          <svg viewBox="0 0 300 300" width="300" height="300">
+            <defs><radialGradient id="g" cx="40%" cy="35%"><stop offset="0" stop-color="#0B3FB8"/><stop offset="1" stop-color="#0A2566"/></radialGradient></defs>
+            <circle cx="150" cy="150" r="140" fill="none" stroke="#8CCBFF" stroke-opacity=".35" stroke-dasharray="2 6"/>
+            <circle cx="150" cy="150" r="110" fill="url(#g)" stroke="#8CCBFF" stroke-width="1.5"/>
+            <g fill="none" stroke="#8CCBFF" stroke-opacity=".55">
+              <ellipse cx="150" cy="150" rx="110" ry="40"/><ellipse cx="150" cy="150" rx="110" ry="80"/>
+              <ellipse cx="150" cy="150" rx="40" ry="110"/><ellipse cx="150" cy="150" rx="80" ry="110"/>
+              <line x1="150" y1="40" x2="150" y2="260"/><line x1="40" y1="150" x2="260" y2="150"/>
+            </g>
+            <g fill="#fff"><circle cx="110" cy="115" r="4"/><circle cx="200" cy="100" r="4"/><circle cx="175" cy="150" r="3"/><circle cx="160" cy="200" r="4"/></g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lead photo slot -->
+    <div class="wrap lead-photo-wrap">
+      <figure class="lead-photo">
+        <div class="slot" id="lead-photo" data-label="Lead story photo"></div>
+        <figcaption id="lead-caption"></figcaption>
+      </figure>
+    </div>
+
+    <!-- Big scrolling words -->
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee-track"></div></div>
+
+    <!-- ===================== LIVE UPDATES ===================== -->
+    <section class="updates" id="updates" aria-labelledby="updates-title">
+      <div class="wrap updates-grid">
+        <div class="updates-head">
+          <h2 id="updates-title" class="section-title">LIVE<br>UPDATES</h2>
+          <p>The newest confirmed information, newest first. Every entry shows its time.</p>
+          <p class="mini-disclaimer">🎭 Made up for entertainment. Not real events.</p>
+        </div>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <!-- ===================== TOP STORIES ===================== -->
+    <section class="stories" aria-labelledby="stories-title">
+      <div class="wrap">
+        <h2 id="stories-title" class="section-title">TOP STORIES</h2>
+        <div class="story-grid" id="story-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== ON AIR ===================== -->
+    <section class="onair" id="live" aria-labelledby="onair-title">
+      <div class="wrap onair-grid">
+        <div class="player" id="player">
+          <div class="player-placeholder" id="player-placeholder">
+            <span class="play" aria-hidden="true">▶</span>
+            <span class="player-label" id="player-title"></span>
+            <span class="slot-hint">Video slot: paste a YouTube link into onAir.video in news-data.js</span>
+            <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+        </div>
+        <div class="schedule">
+          <h2 id="onair-title" class="section-title light">ON AIR</h2>
+          <ul id="schedule"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ALERTS ===================== -->
+    <section class="alerts" aria-labelledby="alerts-title">
+      <div class="wrap alerts-inner">
+        <div>
+          <h2 id="alerts-title" class="section-title"></h2>
+          <p id="alerts-text"></p>
+        </div>
+        <form class="alert-form" id="alert-form">
+          <label for="alert-email" class="sr-only">Email address</label>
+          <input id="alert-email" type="email" placeholder="Email address" autocomplete="off">
+          <button type="submit" class="btn-blue">Send me alerts</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <span class="brand-name light" id="footer-brand">GUS LIVE NEWS</span>
+        <p class="footer-disclaimer">
+          <strong>Disclaimer:</strong> Gus Live News is a fictional creation made for entertainment.
+          It is a prototype and an experiment. The headlines, people, quotes and events on this page are
+          placeholders or made up, and nothing here is real news.
+        </p>
+      </div>
+      <div class="footer-bottom">
+        <nav id="footer-links" aria-label="Footer"></nav>
+        <span>© 2026 <span id="legal-name"></span> · Prototype for entertainment only</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="news-data.js"></script>
+  <script src="news.js"></script>
+</body>
+</html>
