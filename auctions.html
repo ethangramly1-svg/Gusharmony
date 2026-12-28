@@ -21,7 +21,7 @@
     <div class="container">
       <span class="gavel-big" aria-hidden="true">🔨</span>
       <h1 id="auc-title">Tonight's Hottest <span class="gold-text">Lots.</span></h1>
-      <p class="lede">Highest bids first. Gus Gus sets the opening bid, you raise the paddle, and love goes to the loudest wallet. Lighthearted, flattering and never mean.</p>
+      <p class="lede">Highest bids first. Grab a paddle, get your Gus Bucks and outbid your friends live. The gavel drops every Sunday at 8 PM Pacific. It's all play money and all in good fun.</p>
       <div class="stat-row">
         <span class="stat">🔴 Lots live: <b id="stat-lots">11</b></span>
         <span class="stat">💸 On the block: <b id="stat-total">$0</b></span>
@@ -32,7 +32,9 @@
 
   <section class="section" style="padding-top:clamp(2.5rem,6vw,4rem)" aria-label="Live lots">
     <div class="container">
+      <div class="booth" id="booth"></div>
       <div class="lots-grid" id="lots"></div>
+      <div id="winners"></div>
     </div>
   </section>
 
@@ -65,5 +67,6 @@
 
 <script src="data.js"></script>
 <script src="script.js"></script>
+<script src="bidding.js"></script>
 </body>
 </html>

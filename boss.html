@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Back Office | GusHarmony.com</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    main { width: min(640px, 100% - 2rem); margin: 2.5rem auto; }
+    h1 { color: var(--green-800); font-size: 2rem; margin-bottom: .6rem; }
+    form { display: flex; gap: .7rem; flex-wrap: wrap; margin: 1.2rem 0; }
+    input { flex: 1 1 240px; min-height: 50px; padding: .6rem 1rem; font: inherit; border: 2px solid var(--gold-dark); border-radius: 14px; }
+    li button, #clear { min-height: 44px; padding: .4rem 1rem; border: 0; border-radius: 999px; background: #a11d15; color: #fff; font-weight: 700; }
+    #msg { font-weight: 700; min-height: 1.6em; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Gus Gus's back office 🗝️</h1>
+  <p>Remove a paddle (its bids go too) or wipe this round's bids.</p>
+  <form id="f"><input id="p" type="password" autocomplete="current-password" aria-label="Passcode" placeholder="Passcode"><button class="btn btn-gold">Open</button></form>
+  <p id="msg" role="status"></p>
+  <div id="tools" hidden><button id="clear" type="button">Clear all of this round's bids</button><ul class="won" id="list"></ul></div>
+</main>
+<script>
+(function () {
+  var API = "https://gopzkdcbrnrzqcorizrd.supabase.co/rest/v1/rpc/gus_boss", KEY = "sb_publishable_A43XqbS21T9HGJ_3480CVw_Y60Rzvnz";
+  function $(id) { return document.getElementById(id); }
+  function run(action, number, done) {
+    $("msg").textContent = "One second…";
+    fetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_pass: $("p").value.trim(), p_action: action, p_number: number }) })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (r) {
+        if (!r.ok) { $("msg").textContent = r.message; return; }
+        $("msg").textContent = done || (r.paddles.length + (r.paddles.length === 1 ? " paddle" : " paddles"));
+        $("tools").hidden = false; $("list").textContent = "";
+        r.paddles.forEach(function (p) {
+          var li = document.createElement("li"), d = document.createElement("div"), b = document.createElement("button");
+          d.textContent = p.emoji + " " + p.name + " · Paddle " + p.number + " · " + p.bids + (p.bids === 1 ? " bid" : " bids") + " this round";
+          b.type = "button"; b.textContent = "Remove";
+          b.onclick = function () { if (confirm("Remove " + p.name + " and all their bids?")) run("remove", p.number, p.name + " is gone."); };
+          li.append(d, b); $("list").append(li);
+        });
+      }).catch(function () { $("msg").textContent = "Couldn't reach the auction. Try again."; });
+  }
+  $("f").onsubmit = function (e) { e.preventDefault(); run("list"); };
+  $("clear").onclick = function () { if (confirm("Clear every bid from this round? This can't be undone.")) run("clear", null, "This round's bids are cleared."); };
+})();
+</script>
+</body>
+</html>

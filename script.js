@@ -108,14 +108,6 @@
     }
   }
 
-  var bidCount = 0;
-  function bidToast() {
-    var list = D.bidToasts || ["💸 Bid received! Gus Gus is counting the cash."];
-    toast(bidCount === 0 ? list[0] : pick(list));
-    bidCount++;
-    rain();
-  }
-
   /* ---------- ticker + nav + footer ---------- */
   function buildChrome() {
     var top = $("#site-top");
@@ -222,12 +214,8 @@
   }
 
   /* ---------- AUCTIONS ---------- */
-  var timers = [];
-  function fmtClock(sec) {
-    sec = Math.max(0, sec);
-    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
-    return [h, m, s].map(function (v) { return String(v).padStart(2, "0"); }).join(":");
-  }
+  /* Prices, bidders and the countdown on these cards are kept live by bidding.js. */
+  function lotId(name) { return name.toLowerCase().replace(/[^a-z]+/g, "-"); }
 
   function renderLots() {
     var box = $("#lots");
@@ -236,7 +224,7 @@
     box.innerHTML = lots.map(function (l, i) {
       var cls = "lot reveal" + (l.layout ? " " + l.layout : "");
       var feat = l.layout === "feature";
-      return '<article class="' + cls + '" data-lot="' + i + '"' + (l.pos ? ' data-pos="' + l.pos + '"' : "") + ">" +
+      return '<article class="' + cls + '" data-lot="' + lotId(l.name) + '"' + (l.pos ? ' data-pos="' + l.pos + '"' : "") + ">" +
         photo(l.photo, l.initials, l.name + ", " + l.nick, "", false,
           '<span class="rank" aria-label="Rank ' + (i + 1) + '">#' + (i + 1) + "</span>" +
           '<span class="live"><i></i>LIVE</span>' +
@@ -245,36 +233,21 @@
           (feat ? '<span class="top-lot">' + (l.badge || "👑 Top Lot Tonight") + "</span>" : "") +
           "<h3>" + l.name + "</h3>" +
           '<p class="bio">' + l.bio + "</p>" +
-          '<div class="bidline"><div class="bid-amt"><small>Current highest bid</small>' + money(l.bid) +
+          '<div class="bidline"><div class="bid-amt"><small>Current highest bid</small><span data-price>' + money(l.bid) + "</span>" +
             (l.bidNote ? "<em>" + l.bidNote + "</em>" : "") + '</div><div class="gavels" aria-label="' + l.gavels + ' gavels out of 5">' + gavels(l.gavels) + "</div></div>" +
-          '<div class="timer">⏱ Gavel drops in <b data-countdown="' + i + '">' + fmtClock(l.ends) + "</b></div>" +
-          '<button class="btn btn-gold btn-block' + (feat ? " btn-lg" : "") + '" type="button" data-bid="' + i + '">Place Bid 🔨</button>' +
+          '<div class="bidders" data-bidders></div>' +
+          '<div class="timer">⏱ Gavel drops in <b data-countdown>--:--:--</b></div>' +
+          '<div class="raise" data-raise role="group" aria-label="Bid on ' + l.name + '"></div>' +
         "</div></article>";
     }).join("");
-    $$("[data-bid]", box).forEach(function (b) { b.addEventListener("click", bidToast); });
-
-    timers = lots.map(function (l) { return Date.now() + l.ends * 1000; });
-    function tick() {
-      $$("[data-countdown]", box).forEach(function (el) {
-        var i = +el.getAttribute("data-countdown");
-        var left = Math.round((timers[i] - Date.now()) / 1000);
-        if (left <= 0) {
-          timers[i] = Date.now() + Math.round(rand(1800, 7200)) * 1000;
-          left = Math.round((timers[i] - Date.now()) / 1000);
-          var t = el.parentNode; t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash");
-          toast("🔨 Going once… going twice… Gus Gus is just getting started. Timer reset!");
-        }
-        el.textContent = fmtClock(left);
-      });
-    }
-    setInterval(tick, 1000);
   }
 
   function renderLeaderboard() {
     var body = $("#leaderboard");
     if (!body) return;
     var medals = ["🥇", "🥈", "🥉"];
-    body.innerHTML = (D.lots || []).map(function (l, i) {
+    var ranked = (D.lots || []).slice().sort(function (a, b) { return b.bid - a.bid; });
+    body.innerHTML = ranked.map(function (l, i) {
       return '<tr><td class="rk">' + (medals[i] || "#" + (i + 1)) + (i < 3 ? " #" + (i + 1) : "") + '</td><td class="nm">' + l.name + '</td><td class="nk">' + l.nick +
         '</td><td class="num">' + money(l.bid) + (l.bidNote ? ' <span style="font-family:var(--ff-body);font-weight:500;font-size:.78rem;display:block;color:var(--green-700)">' + l.bidNote + "</span>" : "") +
         '</td><td class="gavels" aria-label="' + l.gavels + ' of 5 gavels">' + gavels(l.gavels) + "</td></tr>";
@@ -478,10 +451,13 @@
   hydratePhotos(document);
   setupReveal();
 
-  // Any element with data-bid / data-toast outside the generated cards
+  // Any element with data-toast outside the generated cards
   $$("[data-toast]:not(.joke)").forEach(function (el) {
     el.addEventListener("click", function () { toast(el.getAttribute("data-toast")); });
   });
 
-  window.GusSite = { toast: toast, rain: rain };
+  window.GusSite = {
+    toast: toast, rain: rain, money: money, pick: pick, lotId: lotId, reduceMotion: reduceMotion,
+    renderLeaderboard: renderLeaderboard
+  };
 })();
