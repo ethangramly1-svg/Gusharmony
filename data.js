@@ -21,7 +21,7 @@ window.GUS = {
     "💸 Your bank called. Gus Gus told them it's for love.",
     "🪙 Uncle Ray holds steady at $3.50 plus half a gas station burrito. Burrito is appreciating.",
     "💚 Leah Heredia remains the #1 sale in GusHarmony history. $2,000,000. The gavel is still warm.",
-    "💖 Yaritzel Mendoza's bid hits $250,000. Gus Gus calls her a one-of-a-kind treasure.",
+    "💖 Yaritzel Mendoza's bid hits $2,500,000. Gus Gus calls her a one-of-a-kind treasure.",
     "📈 Love market up 12% today. Gus Gus did that.",
     "🎤 Chloe \"Karaoke Legend\" Nguyen's bid climbs after a surprise encore.",
     "🥩 Derek \"Grill Master\" Okafor's bid jumps as mystery aroma drifts through the auction hall.",
@@ -48,9 +48,9 @@ window.GUS = {
     },
     {
       name: "Yaritzel Mendoza", sex: "f", nick: "The One-of-a-Kind Treasure",
-      bid: 250000, ends: 3722, gavels: 5,
+      bid: 2500000, ends: 3722, gavels: 5,
       photo: "images/yaritzel.jpg", pos: "55% 22%", initials: "YM",
-      bio: "Gus Gus took one look and knew: this is a rare find. Yaritzel lights up the room, laughs at the right jokes and has the best taste in the building. Gus Gus opened the bidding at $250,000 and the paddles have not stopped since. Some treasures you only find once."
+      bio: "Gus Gus took one look and knew: this is a rare find. Yaritzel lights up the room, laughs at the right jokes and has the best taste in the building. Gus Gus opened the bidding at $2,500,000 and the paddles have not stopped since. Some treasures you only find once."
     },
     {
       name: "Marco Villanueva", sex: "m", nick: "Mr. Steady",
